@@ -1,0 +1,1259 @@
+{
+ "meta": {
+  "name": "Legal Metrology (Packaged Commodities) Rules, 2011 - label checklist",
+  "version": "0.4.0",
+  "source": "Legal Metrology (Packaged Commodities) Rules, 2011. Base text checked against the original Gazette G.S.R. 202(E) of 7 Mar 2011 (2011.pdf, unamended). Later amendments checked individually up to 21 Sep 2026. See meta.verification for what was and was not read from an official source.",
+  "scope": "Chapter II: packages intended for retail sale. Only what is VISIBLE on the label photo is checked.",
+  "disclaimer": "This is a label checker, not a legal verdict. It cannot judge net quantity accuracy, registration status, or anything not visible in the photo.",
+  "result_states": [
+   "pass",
+   "fail",
+   "unclear",
+   "not_applicable",
+   "advisory"
+  ],
+  "verdict_logic": {
+   "FAIL": "At least one applicable mandatory rule is 'fail'.",
+   "NEEDS_REVIEW": "No fails, but something is unreadable, uncertain, needs the user's confirmation, or belongs to another law.",
+   "PASS": "All applicable, photo-checkable mandatory rules passed. This is not government certification."
+  },
+  "how_to_use": [
+   "1. Only flags the user confirmed can waive or relax a rule. Model guesses are listed under needs_confirmation.",
+   "2. Scope exemptions end the check, except loose garments (Rule 26(f)) which use a shorter list.",
+   "3. The reader extracts only the fields in extraction_schema. Pass or fail is decided in plain Python.",
+   "4. Anything the photo cannot show goes under not_checked."
+  ],
+  "verify_before_demo": [
+   "Food: Rule 6(1)(a), 6(1)(d) and 6(1)(da) hand over to food-safety (FSSAI) law. Food failures become REVIEW.",
+   "Rule 6(11) (unit price), Rule 6(4A)(d) (dot), Rule 26(f) (loose garments) and the 2021 change to Rule 6(1)(d) are NOT in the unamended 2011 Gazette. They rest on the amendment Gazettes / PIB release read earlier.",
+   "Rule 10 small-pack provision is 5 cubic cm in the 2011 text. A '10 cubic cm' figure from a reviewer was not found in any official text.",
+   "Phone, e-mail and PIN regexes are heuristics. Tune them on your real photos."
+  ],
+  "rules_as_of": "2026-09-21",
+  "checked_on": "2026-11-27",
+  "verification": {
+   "base_text": "Rules 3, 6(1)(a)-(g), 6(2), 6(3), 7, 8, 9, 10, 13 and 26 compared with the original Gazette of 9 Mar 2011 (2011.pdf, G.S.R. 202(E)). That file is UNAMENDED.",
+   "verified_in_2011_gazette": [
+    "Rule 3: 25 kg / 25 litre limit; cement and fertiliser in bags up to 50 kg are not excluded; industrial and institutional consumers excluded",
+    "Rule 6(2): name, address, telephone; e-mail 'if available' (so e-mail is optional)",
+    "Rule 6(3): a sticker may only show a lower MRP and must not cover the original MRP",
+    "Rule 6(1)(d) exemptions: bidi, incense sticks, 14.2 kg / 5 kg public-sector domestic LPG cylinders",
+    "Rule 6(1)(e) provisos: alcohol follows State Excise laws; bidi and APM-priced domestic LPG need no MRP",
+    "Rule 9(4): Hindi (Devanagari) or English; other languages may be added",
+    "Rule 10: complete address (factory address, or street + city and State, or PIN code); package of 5 cubic cm or less: a mark or inscription identifying the maker is enough; imported: importer name and address",
+    "Rule 13(3) proviso: exactly 1 kg, 1 m, 1 sq m, 1 cu dm, 1 cu m or 1 litre may be expressed in g, cm, sq dm, cu cm, cu dm or ml",
+    "Rule 26(a)-(d): 10 g / 10 ml exemption (MRP and quantity still needed for 10-20 g / ml), restaurant fast food, scheduled drugs, farm produce above 50 kg"
+   ],
+   "not_in_2011_gazette": [
+    "Rule 6(1)(d): the 2011 text still says 'manufactured or pre-packed or imported'. The removal of 'or pre-packed or imported' (2021 amendment) is not in this file",
+    "Rule 6(4A) and the dot clause (G.S.R. 826(E), 21 Sep 2026)",
+    "Rule 6(11) unit sale price",
+    "Rule 26(f) loose garments and hosiery (2022 amendment)",
+    "Rule 13(5)(ii): the 2011 text says symbol N or U; the later amended wording was read in the amendment Gazette, not here"
+   ],
+   "later_amendments_checked": [
+    {
+     "notification": "G.S.R. 418(E), 29 May 2026",
+     "effect": "Importers' declarations at AEO bonded warehouses; Rule 27 changes. Gazette text read. No effect on label content."
+    },
+    {
+     "notification": "G.S.R. 826(E), 21 Sep 2026",
+     "effect": "Dot rule moved from Rule 6(8) to Rule 6(4A)(d); sub-rule (8) omitted. Gazette text read. The legal status of the dot (optional or compulsory) is disputed, so LM-12 only ever gives REVIEW."
+    },
+    {
+     "notification": "G.S.R. 779(E), 2021",
+     "effect": "Official PDF read earlier: removes 'or pre-packed or imported' from Rule 6(1)(d); Rule 13(5)(ii) wording; Rule 6(11) unit price wording."
+    },
+    {
+     "notification": "Third Amendment Rules, 2022 (garments)",
+     "effect": "Loose-garment short list confirmed through the PIB press release (not the Gazette text)."
+    }
+   ],
+   "read_only_in_a_summary": "Customary units (inch, foot, dozen, oz) beside the SI unit as extra information: DoCA advisory dated 18 May 2026, reported by a reviewer and a law-firm summary. The original advisory was not read by this tool's author.",
+   "not_verified": [
+    "The 'retail price equals unit price' exception for unit price: not found in the official text read, so it is NOT applied.",
+    "The 8 Oct 2026 advisory on imported goods: not read. It adds no label declaration.",
+    "Any amendment after 21 Sep 2026: none found, one may exist."
+   ],
+   "official_sources": [
+    "https://consumeraffairs.gov.in/pages/legal-metrology-act",
+    "https://egazette.gov.in"
+   ],
+   "disclaimer": "Not issued or approved by any government body. Not legal advice. Have a Legal Metrology officer or lawyer review rules.json."
+  },
+  "assessment_note": "This is a preliminary label-compliance assessment, not government certification or a legal determination that the product is compliant.",
+  "fssai": {
+   "status": "FIRST PASS from secondary sources (news, FSSAI FAQ, law-firm summaries). NOT yet checked against the Gazette text of the FSS (Labelling and Display) Regulations, 2020.",
+   "amendments_noted": [
+    "First Amendment 2026 (notified 24 Mar 2026) comes into force 1 Jul 2027 - NOT applied",
+    "Second Amendment 2026 (notified 6 Nov 2026, milk-products logo) comes into force 1 Jul 2028 - NOT applied",
+    "Front-of-pack warning labels: Supreme Court asked FSSAI to consider them (Feb 2026). Not a rule - never checked"
+   ],
+   "how_failures_work": "Only the FSSAI logo/licence number, the veg/non-veg symbol and the maker's name and address can FAIL. Everything else becomes NEEDS_REVIEW until verified against the Gazette, because exemptions exist (small packs, single-ingredient foods and so on)."
+  }
+ },
+ "scope_exemptions": [
+  {
+   "flag": "over_25kg_or_25l",
+   "rule_ref": "Rule 3(a)",
+   "reason": "Chapter II does not apply to packages above 25 kg or 25 litre, EXCEPT cement and fertiliser in bags up to 50 kg.",
+   "unless_flag": "is_cement_or_fertiliser"
+  },
+  {
+   "flag": "cement_fertiliser_farm_produce_over_50kg",
+   "rule_ref": "Rule 3(a); Rule 26(d)",
+   "reason": "Cement, fertiliser and agricultural farm produce in bags above 50 kg are outside Chapter II."
+  },
+  {
+   "flag": "not_for_retail_sale",
+   "rule_ref": "Rule 3(b)",
+   "reason": "Packages for industrial or institutional consumers (marked 'not for retail sale') are outside Chapter II."
+  },
+  {
+   "flag": "net_qty_10g_ml_or_less",
+   "rule_ref": "Rule 26(a)",
+   "reason": "Net weight or measure of 10 g / 10 ml or less is exempt. For 10-20 g or ml, MRP and net quantity must still be declared."
+  },
+  {
+   "flag": "restaurant_fast_food",
+   "rule_ref": "Rule 26(b)",
+   "reason": "Fast food packed by a restaurant or hotel is exempt."
+  },
+  {
+   "flag": "scheduled_drug_formulation",
+   "rule_ref": "Rule 26(c)",
+   "reason": "Scheduled and non-scheduled formulations covered by the Drugs (Price Control) Order are exempt."
+  },
+  {
+   "flag": "handloom_thread_coil",
+   "rule_ref": "Rule 26(e)",
+   "reason": "Thread sold in coil to handloom weavers is exempt."
+  },
+  {
+   "flag": "loose_garment_hosiery",
+   "rule_ref": "Rule 26(f)",
+   "reason": "Garments/hosiery sold loose where the buyer can inspect them: only the maker/marketer/importer details (with country of origin if imported), consumer-care phone and e-mail, size and metric dimensions, and MRP are required. Source: PIB release on the 2022 amendment (not the Gazette text)."
+  }
+ ],
+ "product_flags": [
+  {
+   "flag": "is_food",
+   "question": "Is this a food or drink product?"
+  },
+  {
+   "flag": "is_imported",
+   "question": "Is this an imported product?"
+  },
+  {
+   "flag": "is_electronic",
+   "question": "Is this an electronic product?"
+  },
+  {
+   "flag": "is_cosmetic_or_toiletry",
+   "question": "Is it soap, shampoo, toothpaste, a cosmetic or a toiletry?"
+  },
+  {
+   "flag": "is_gm_food",
+   "question": "Does it contain genetically modified food?"
+  },
+  {
+   "flag": "may_become_unfit",
+   "question": "Can the contents spoil or become unsafe to use after some time?"
+  },
+  {
+   "flag": "is_multipack",
+   "question": "Does the pack contain several identical smaller packs?"
+  },
+  {
+   "flag": "size_relevant",
+   "question": "Is size important for this item (garments, towels, sheets, fabrics)?"
+  },
+  {
+   "flag": "is_alcohol",
+   "question": "Is it an alcoholic beverage?"
+  },
+  {
+   "flag": "is_bidi_or_incense",
+   "question": "Is it bidi or incense sticks?"
+  },
+  {
+   "flag": "is_bidi",
+   "question": "Is it bidi specifically?"
+  },
+  {
+   "flag": "is_certified_seed",
+   "question": "Is it certified seed under the Seeds Act?"
+  },
+  {
+   "flag": "is_cement_or_fertiliser",
+   "question": "Is it cement or fertiliser in bags?"
+  },
+  {
+   "flag": "is_psu_domestic_lpg_cylinder",
+   "question": "Is it a domestic 14.2 kg or 5 kg LPG cylinder bottled and marketed by a public-sector undertaking?"
+  },
+  {
+   "flag": "is_lpg_apm_cylinder",
+   "question": "Is it a domestic LPG cylinder whose price is under the Government's Administrative Price Mechanism?"
+  },
+  {
+   "flag": "is_multi_product_pack",
+   "question": "Does the pack hold different products (not identical packs)?"
+  },
+  {
+   "flag": "small_pack_5cc",
+   "question": "Is the package 5 cubic cm or less in capacity?"
+  }
+ ],
+ "extraction_schema": {
+  "instruction": "Return JSON only. Use null if a field is not on the label. Copy text exactly as printed. Add confidence 0-1 per field. If text is blurry, set unreadable=true for that field instead of guessing.",
+  "fields": {
+   "common_name": "string|null - generic name of the product, e.g. 'Biscuits', 'Toilet soap'",
+   "manufacturer_name": "string|null",
+   "manufacturer_address": "string|null - full postal address as printed",
+   "packer_name_address": "string|null - if different from manufacturer",
+   "importer_name_address": "string|null",
+   "country_of_origin": "string|null",
+   "net_quantity_text": "string|null - exactly as printed, e.g. 'Net Wt. 200 g'",
+   "net_quantity_value": "number|null",
+   "net_quantity_unit": "string|null - as printed",
+   "mfg_text": "string|null - the manufacture / packed date text",
+   "best_before_text": "string|null",
+   "mrp_text": "string|null - exactly as printed, e.g. 'MRP Rs. 50.00 (Incl. of all taxes)'",
+   "mrp_value": "number|null",
+   "unit_price_text": "string|null - the unit sale price (U.S.P. / unit price), written like 'Rs 0.25 per g'",
+   "consumer_care_text": "string|null - complaint contact block as printed",
+   "consumer_care_phone": "string|null",
+   "consumer_care_email": "string|null",
+   "consumer_care_name_or_office": "string|null",
+   "consumer_care_address": "string|null",
+   "dimensions_text": "string|null",
+   "multipack_text": "string|null",
+   "languages_used": "array of strings, e.g. ['English','Hindi','Kannada']",
+   "veg_dot_color": "'green'|'red'|'brown'|null",
+   "gm_marking_present": "boolean|null",
+   "mrp_sticker_over_original": "boolean|null - true if a sticker seems to cover a printed MRP",
+   "ingredients_text": "string|null - the ingredients list as printed, or null if there is none",
+   "nutrition_info_present": "true|false - is a nutrition information table or panel printed?",
+   "fssai_licence_number": "string|null - the 14-digit FSSAI licence or registration number, digits only",
+   "fssai_logo_present": "true|false - is the FSSAI logo visible on the pack?",
+   "food_veg_logo": "'veg'|'non_veg'|null - the FSSAI vegetarian (green) or non-vegetarian (brown) symbol on food",
+   "batch_number_text": "string|null - batch, lot or code number as printed",
+   "allergen_declaration_text": "string|null - any 'Contains ...' or allergen advice as printed",
+   "heading_note_text": "string|null - a printed sentence that LISTS headings such as MRP, USP, Lot No., MFD, Use by and says the values are printed below or on the pack (for example 'For MRP (incl. of all taxes), USP, Lot No., MFD., Use by: refer below'), copied as printed"
+  }
+ },
+ "rules": [
+  {
+   "id": "LM-01",
+   "name": "Manufacturer / packer / importer name and address",
+   "rule_ref": "Rule 6(1)(a); Rule 10",
+   "severity": "mandatory",
+   "applies_when": [],
+   "exempt_flags": [],
+   "food_basis": "For food, this clause is replaced by FSS Act labelling rules (still expected on the label).",
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-01a",
+     "desc": "A manufacturer, packer or importer name is present",
+     "method": "any_not_null",
+     "fields": [
+      "manufacturer_name",
+      "packer_name_address",
+      "importer_name_address"
+     ],
+     "fail_message": "No manufacturer, packer or importer name found.",
+     "fix_tip": "Print the company name, e.g. 'Manufactured by: ABC Foods Pvt Ltd'."
+    },
+    {
+     "id": "LM-01b",
+     "desc": "A postal address is present",
+     "method": "any_not_null",
+     "fields": [
+      "manufacturer_address",
+      "packer_name_address",
+      "importer_name_address"
+     ],
+     "fail_message": "No address found for the manufacturer, packer or importer.",
+     "fix_tip": "Add the full postal address: street, city, State and PIN code.",
+     "relaxed_by": "small_pack_5cc"
+    },
+    {
+     "id": "LM-01c",
+     "desc": "Address includes a 6-digit PIN code (Rule 10: city and State, or PIN code)",
+     "method": "regex_any",
+     "fields": [
+      "manufacturer_address",
+      "packer_name_address",
+      "importer_name_address"
+     ],
+     "pattern": "\\b[1-9][0-9]{2}\\s?[0-9]{3}\\b",
+     "fail_message": "The address looks incomplete: no PIN code found.",
+     "fix_tip": "A complete address needs the street, city, State and PIN code.",
+     "relaxed_by": "small_pack_5cc"
+    },
+    {
+     "id": "LM-01d",
+     "desc": "Address has a street / locality part, not only a name and PIN code (Rule 10: complete address)",
+     "method": "regex_any",
+     "fields": [
+      "manufacturer_address",
+      "packer_name_address",
+      "importer_name_address"
+     ],
+     "pattern": "(?i)(?:\\b\\d+[A-Za-z/\\-]*\\s*,?\\s+[A-Za-z]|\\b(?:road|rd|street|st|lane|nagar|plot|sector|block|floor|building|bldg|industrial|estate|area|phase|marg|colony|highway|main|cross|layout|village|vill|park|complex|zone)\\b)",
+     "relaxed_by": "small_pack_5cc",
+     "fail_message": "The address has a PIN code but no street or locality, so it may not be a complete address.",
+     "fix_tip": "Give the street name and number (or the factory address), then city, State and PIN code."
+    },
+    {
+     "id": "LM-01e",
+     "desc": "Imported product shows an importer name and address",
+     "method": "not_null",
+     "field": "importer_name_address",
+     "applies_when": [
+      "is_imported"
+     ],
+     "fail_message": "This imported product does not show an importer name and address.",
+     "fix_tip": "Add 'Imported by: <name and full address in India>'."
+    }
+   ],
+   "notes": [
+    "A company name with no 'Manufactured by' or 'Packed by' is presumed to be the manufacturer (Explanation I).",
+    "Complete address (Rule 10): the factory's postal address, or the street name and number with the city and State, or the PIN code.",
+    "Packages of 5 cubic cm or less: a mark or inscription that identifies the maker is enough (Rule 10 proviso). Applies only if you confirm it.",
+    "Foreign goods packed in India: the packer's or importer's name and address must be on the principal display panel (Rule 10 proviso)."
+   ],
+   "verification_status": "gazette_2011_base_text",
+   "review_if": {
+    "is_food": "Food: FSSAI labelling rules replace this clause, so this is sent for review instead of failing."
+   },
+   "loose_garment": "keep",
+   "not_when": [
+    "is_food"
+   ],
+   "not_when_reason": "Food packs are checked under the FSSAI items instead (FS-06 / FS-07)."
+  },
+  {
+   "id": "LM-02",
+   "name": "Country of origin (imported products)",
+   "rule_ref": "Rule 6(1)(aa); Rule 26(f) for loose garments",
+   "severity": "mandatory",
+   "applies_when": [
+    "is_imported"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-02a",
+     "desc": "Country of origin / manufacture / assembly is stated",
+     "method": "not_null",
+     "field": "country_of_origin",
+     "fail_message": "This imported product does not show a country of origin.",
+     "fix_tip": "Add 'Country of Origin: <country>' (or 'Made in <country>')."
+    }
+   ],
+   "verification_status": "consolidated_copy_not_in_2011_gazette",
+   "loose_garment": "keep"
+  },
+  {
+   "id": "LM-03",
+   "name": "Common or generic name of the product",
+   "rule_ref": "Rule 6(1)(b)",
+   "severity": "mandatory",
+   "applies_when": [],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-03a",
+     "desc": "A common or generic name of the commodity is present",
+     "method": "not_null",
+     "field": "common_name",
+     "fail_message": "The label shows no common or generic name of the product (only a brand name?).",
+     "fix_tip": "Print what the product is in plain words, e.g. 'Salted Peanuts' or 'Toilet Soap'."
+    },
+    {
+     "id": "LM-03b",
+     "desc": "Each product in a multi-product pack is named with its number or quantity",
+     "method": "always_unclear",
+     "applies_when": [
+      "is_multi_product_pack"
+     ],
+     "review_message": "This pack holds several different products. Rule 6(1)(b) needs each product's name and number or quantity, which a text reading cannot verify. Check by eye."
+    }
+   ],
+   "notes": [
+    "If the pack holds more than one product, the name and number/quantity of each must be shown.",
+    "Electronic products may point to a QR code for this (6(1)(b) proviso)."
+   ],
+   "verification_status": "gazette_2011_base_text",
+   "loose_garment": "skip",
+   "limitations": [
+    "Whether the name on the label is a proper common or generic name, rather than a brand name."
+   ]
+  },
+  {
+   "id": "LM-04",
+   "name": "Net quantity in standard units",
+   "rule_ref": "Rule 6(1)(c); Rules 11-13",
+   "severity": "mandatory",
+   "applies_when": [],
+   "exempt_flags": [],
+   "photo_checkable": "partial",
+   "valid_units": [
+    "g",
+    "kg",
+    "ml",
+    "l",
+    "L",
+    "cm",
+    "m",
+    "number",
+    "unit",
+    "piece",
+    "pair",
+    "set"
+   ],
+   "warn_units": [
+    "gm",
+    "gms",
+    "ltr",
+    "Ltr",
+    "mtr"
+   ],
+   "disallowed_terms": [
+    "dozen",
+    "score",
+    "gross",
+    "great gross",
+    "oz",
+    "ounce",
+    "lb",
+    "lbs",
+    "pound",
+    "fl oz",
+    "inch",
+    "yard"
+   ],
+   "unit_notes": [
+    "Rule 13(2): below 1 kg use grams; below 1 litre use millilitres; below 1 m use cm. Rule 13(3): from 1 kg / 1 litre / 1 m upwards use kg / litre / m. At exactly 1 kg, 1 litre, 1 m (and similar) the maker may use g, ml, cm instead (Rule 13(3) proviso, verified).",
+    "Rule 13(5)(ii), as amended: for items sold by number any word that represents the quantity is accepted (number, unit, piece, pair, set ...). The 2011 text said symbol N or U. The tool accepts such words with a note.",
+    "Supplementary customary units (oz, dozen, inch) beside a standard unit are allowed as extra information per a DoCA advisory dated 18 May 2026 (reported; original not read by the tool's author). The SI unit must be prominent and prevails. Such labels get REVIEW, not FAIL. A label with ONLY oz or dozen fails."
+   ],
+   "sub_checks": [
+    {
+     "id": "LM-04a",
+     "desc": "A net quantity is stated",
+     "method": "not_null",
+     "field": "net_quantity_text",
+     "fail_message": "No net quantity (weight, volume, length or count) found.",
+     "fix_tip": "Add e.g. 'Net Wt. 200 g' or 'Net Content 500 ml' on the front of the pack."
+    },
+    {
+     "id": "LM-04b",
+     "desc": "Uses a standard (SI) unit; a banned unit like dozen / oz / lb on its own is not enough",
+     "method": "unit_check",
+     "field": "net_quantity_text",
+     "fail_message": "No standard unit found in the net quantity (for example only dozen, oz or lb was shown).",
+     "fix_tip": "Show the quantity in g, kg, ml, L, cm, m, or the word number / unit / piece / pair / set. Other units may be added only as extra information beside it."
+    }
+   ],
+   "cross_checks": [
+    "Do NOT judge whether the real contents match the declared quantity. That needs weighing (First Schedule permitted errors). Out of scope for a photo."
+   ],
+   "verification_status": "gazette_2011_base_text_advisory_unverified",
+   "loose_garment": "skip",
+   "limitations": [
+    "Whether the contents really weigh or measure what the label says (needs weighing; First Schedule errors).",
+    "Whether the quantity words are misleading, e.g. 'approx', 'not less than' (Rule 12(6))."
+   ]
+  },
+  {
+   "id": "LM-05",
+   "name": "Month and year of manufacture",
+   "rule_ref": "Rule 6(1)(d)",
+   "severity": "mandatory",
+   "applies_when": [],
+   "exempt_flags": [
+    "is_bidi_or_incense",
+    "is_psu_domestic_lpg_cylinder",
+    "is_certified_seed"
+   ],
+   "food_basis": "For food, FSS Act labelling rules apply instead. Cosmetics: Drugs and Cosmetics Rules, 1945 apply.",
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-05a",
+     "desc": "A manufacture / packing date text is present",
+     "method": "not_null",
+     "field": "mfg_text",
+     "fail_message": "No manufacture date (month and year) found.",
+     "fix_tip": "Print e.g. 'Mfg: 03/2026' or 'Manufactured: Mar 2026'."
+    },
+    {
+     "id": "LM-05b",
+     "desc": "Date shows month AND year (numbers, words or both)",
+     "method": "regex",
+     "field": "mfg_text",
+     "pattern": "(?i)(?:(?:0?[1-9]|1[0-2])\\s*[/.\\-]\\s*(?:\\d{4}|\\d{2})|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?[\\s,/\\-]*(?:\\d{4}|\\d{2}))",
+     "fail_message": "A date is printed, but it does not clearly show both month and year.",
+     "fix_tip": "Show both month and year, e.g. 'Mfg: 03/2026'."
+    },
+    {
+     "id": "LM-05c",
+     "desc": "The date is a MANUFACTURE date (not only 'Packed on')",
+     "method": "regex_review",
+     "field": "mfg_text",
+     "pattern": "(?i)\\b(?:mfg|mfd|manufactur\\w*|made|date\\s+of\\s+manufacture)",
+     "review_message": "Only 'Packed on' (or no manufacture wording) was found. Rule 6(1)(d), as amended, asks for the month and year of manufacture. Check the wording on the pack."
+    }
+   ],
+   "notes": [
+    "Month and year may be words, numerals, or both (Explanation I).",
+    "No date is needed on bidi, incense sticks, or domestic 14.2 kg / 5 kg LPG cylinders bottled and marketed by a public-sector undertaking (verified in the 2011 Gazette). Only a cylinder you confirm as such is exempt.",
+    "The 2011 text says 'manufactured or pre-packed or imported'. The words 'or pre-packed or imported' were removed by the 2021 amendment (read in the amendment Gazette, not in 2011.pdf)."
+   ],
+   "verification_status": "gazette_2011_base_text_amendment_read_separately",
+   "loose_garment": "skip",
+   "review_if": {
+    "is_food": "Food: FSSAI date rules apply instead, so this is sent for review instead of failing.",
+    "is_cosmetic_or_toiletry": "Cosmetics: Drugs and Cosmetics Rules, 1945 apply, so this is sent for review instead of failing."
+   },
+   "not_when": [
+    "is_food"
+   ],
+   "not_when_reason": "Food packs are checked under the FSSAI items instead (FS-06 / FS-07)."
+  },
+  {
+   "id": "LM-06",
+   "name": "Best before / use by date (non-food that may become unfit for human consumption)",
+   "rule_ref": "Rule 6(1)(da)",
+   "severity": "conditional",
+   "applies_when": [
+    "may_become_unfit"
+   ],
+   "exempt_flags": [
+    "is_food"
+   ],
+   "food_basis": "Food: FSSAI expiry rules apply instead. Not checked here.",
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-06a",
+     "desc": "A best-before or use-by date is present",
+     "method": "not_null",
+     "field": "best_before_text",
+     "fail_message": "This product can spoil, but no 'Best before' or 'Use by' date was found.",
+     "fix_tip": "Add 'Best before' or 'Use by' with the date, month and year."
+    }
+   ],
+   "verification_status": "amendment_not_in_2011_gazette",
+   "loose_garment": "skip",
+   "notes": [
+    "Rule 6(1)(da) concerns a commodity that may become unfit for human consumption after a period. It does not apply where another law covers the date (food: FSSAI). Rule 6(1)(da) is not in the 2011 Gazette."
+   ],
+   "limitations": [
+    "Food date rules (FSSAI) are not checked."
+   ]
+  },
+  {
+   "id": "LM-07",
+   "name": "Maximum Retail Price (MRP) inclusive of all taxes",
+   "rule_ref": "Rule 6(1)(e)",
+   "severity": "mandatory",
+   "applies_when": [],
+   "exempt_flags": [
+    "is_bidi",
+    "is_lpg_apm_cylinder"
+   ],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-07a",
+     "desc": "MRP / Maximum Retail Price is labelled",
+     "method": "regex",
+     "field": "mrp_text",
+     "pattern": "(?i)\\b(?:M\\.?\\s?R\\.?\\s?P\\.?|maximum\\s+retail\\s+price)",
+     "fail_message": "No MRP found. The price must be shown as MRP (maximum retail price).",
+     "fix_tip": "Print 'MRP Rs. 50.00 (Incl. of all taxes)'."
+    },
+    {
+     "id": "LM-07b",
+     "desc": "States that the price includes all taxes",
+     "method": "regex",
+     "field": "mrp_text",
+     "pattern": "(?i)inc(?:l(?:\\.|usive|uding)?|\\.)?\\s*(?:of\\s*)?all\\s*tax(?:es)?",
+     "fail_message": "The MRP does not say it includes all taxes.",
+     "fix_tip": "Add 'Incl. of all taxes' next to the MRP.",
+     "on_fail": "unclear",
+     "review_message": "We found the MRP but could not see 'incl. of all taxes' next to it. That wording is often printed in tiny letters, or in a line such as 'For MRP (incl. of all taxes), USP, Lot No.: refer below'. Please look on the pack. If it is really missing, add it."
+    },
+    {
+     "id": "LM-07c",
+     "desc": "Price is in Indian currency (Rs / INR / the rupee sign) with an amount",
+     "method": "regex",
+     "field": "mrp_text",
+     "pattern": "(?i)(?:₹|rs\\.?|inr)\\s?\\d",
+     "fail_message": "The MRP does not show a rupee amount in Indian currency.",
+     "fix_tip": "Show the price in rupees, e.g. 'Rs. 50.00' or the rupee sign."
+    }
+   ],
+   "notes": [
+    "No MRP is needed on bidi, or on domestic LPG cylinders whose price is covered by the Government's Administrative Price Mechanism (verified in the 2011 Gazette). Only a cylinder you confirm as such is exempt.",
+    "Alcoholic beverages: State Excise laws apply within the State of manufacture, and these rules apply where those laws do not provide for a retail price declaration (verified).",
+    "A sticker may only show a LOWER MRP and must not cover the original MRP (Rule 6(3)). See LM-15."
+   ],
+   "verification_status": "gazette_2011_base_text",
+   "loose_garment": "keep",
+   "review_if": {
+    "is_alcohol": "Alcohol: State Excise laws decide the retail price declaration, so this is sent for review instead of failing."
+   }
+  },
+  {
+   "id": "LM-08",
+   "name": "Dimensions (where size matters)",
+   "rule_ref": "Rule 6(1)(f); Rule 14; Rule 15",
+   "severity": "conditional",
+   "applies_when": [
+    "size_relevant"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-08a",
+     "desc": "Dimensions / size are stated",
+     "method": "not_null",
+     "field": "dimensions_text",
+     "fail_message": "Size matters for this product, but no dimensions were found.",
+     "fix_tip": "Add the finished dimensions, e.g. '100 cm x 150 cm', and the number of pieces."
+    }
+   ],
+   "notes": [
+    "Rule 14 covers items like bed-sheets, towels, sarees and napkins; each piece of a different size needs its own dimensions and price.",
+    "Electronic products may use a QR code for this (6(1)(f) proviso)."
+   ],
+   "verification_status": "gazette_2011_base_text",
+   "loose_garment": "keep"
+  },
+  {
+   "id": "LM-09",
+   "name": "Consumer complaint contact details",
+   "rule_ref": "Rule 6(2)",
+   "severity": "mandatory",
+   "applies_when": [],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-09a",
+     "desc": "A person or office to contact is named",
+     "method": "any_not_null",
+     "fields": [
+      "consumer_care_name_or_office",
+      "consumer_care_text"
+     ],
+     "fail_message": "No consumer-care contact (person or office) found.",
+     "fix_tip": "Add 'For complaints contact: Consumer Care, ABC Foods Pvt Ltd'.",
+     "loose_skip": true
+    },
+    {
+     "id": "LM-09b",
+     "desc": "A postal address is given for that contact",
+     "method": "any_not_null",
+     "fields": [
+      "consumer_care_address",
+      "manufacturer_address"
+     ],
+     "fail_message": "No address found for consumer complaints.",
+     "fix_tip": "Include the address where complaints can be sent.",
+     "loose_skip": true
+    },
+    {
+     "id": "LM-09c",
+     "desc": "A telephone number is given",
+     "method": "regex_any",
+     "fields": [
+      "consumer_care_phone",
+      "consumer_care_text"
+     ],
+     "pattern": "(?<!\\d)(?:(?:\\+?\\s?91[\\s.\\-()]*)?[6-9](?:[\\s.\\-()]{0,4}\\d){9}(?!\\d)|18[06]0(?:[\\s.\\-()]{0,4}\\d){6,7}|0(?:[\\s.\\-()]{0,4}\\d){9,11}(?!\\d))",
+     "fail_message": "No consumer-care telephone number found.",
+     "fix_tip": "Add a phone or toll-free number.",
+     "loose_required": true
+    },
+    {
+     "id": "LM-09d",
+     "desc": "An e-mail address (only if the company has one: Rule 6(2) says 'if available')",
+     "method": "regex_any",
+     "fields": [
+      "consumer_care_email",
+      "consumer_care_text"
+     ],
+     "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+     "fail_message": "No consumer-care e-mail address found.",
+     "fix_tip": "Add a working e-mail address for complaints.",
+     "optional": true,
+     "loose_required": true,
+     "optional_note": "No consumer-care e-mail found. Rule 6(2) asks for it only if available, so this is not a failure."
+    }
+   ],
+   "notes": [
+    "Rule 6(2): name, address and telephone of the person or office to contact are required. E-mail only if available (verified in the 2011 Gazette).",
+    "Loose garments (Rule 26(f)): consumer-care phone AND e-mail are both required, but not the name and address (PIB release).",
+    "Electronic products must show the phone number and e-mail on the pack; other info may be via QR code."
+   ],
+   "verification_status": "gazette_2011_base_text",
+   "loose_garment": "keep"
+  },
+  {
+   "id": "LM-10",
+   "name": "Unit sale price",
+   "rule_ref": "Rule 6(11)",
+   "severity": "mandatory",
+   "applies_when": [],
+   "exempt_flags": [
+    "is_alcohol"
+   ],
+   "photo_checkable": "partial",
+   "valid_unit_phrases": [
+    "per g",
+    "per kg",
+    "per ml",
+    "per L",
+    "per cm",
+    "per m",
+    "per number",
+    "per unit"
+   ],
+   "sub_checks": [
+    {
+     "id": "LM-10a",
+     "desc": "A unit sale price is shown, e.g. 'Rs. 0.25 per g'",
+     "method": "regex",
+     "field": "unit_price_text",
+     "pattern": "(?i)(?:\\u20b9|rs\\.?|inr)\\s?\\d+(?:\\.\\d{1,3})?\\s?(?:/|per)\\s?(?:\\d+\\s?)?(?:g|gm|gms|gram|grams|kg|kgs|ml|l|ltr|ltrs|litre|liter|cm|m|metre|meter|number|unit|no\\.?|piece|pc|pcs)",
+     "fail_message": "No unit sale price found (price per gram, per kg, per ml, per litre, etc.).",
+     "fix_tip": "Add e.g. 'Unit Sale Price: Rs. 0.25 per g', rounded to two decimals."
+    },
+    {
+     "id": "LM-10b",
+     "desc": "Unit price is per the right unit for the pack size (per g below 1 kg, per kg from 1 kg, per ml below 1 L, per litre from 1 L, per cm below 1 m, per metre from 1 m, per number)",
+     "method": "unit_price_unit",
+     "field": "unit_price_text",
+     "fail_message": "The unit of the unit sale price does not match the pack size.",
+     "fix_tip": "Show per g below 1 kg, per kg from 1 kg, per ml below 1 L, per litre from 1 L."
+    },
+    {
+     "id": "LM-10c",
+     "desc": "Printed unit price is about MRP divided by net quantity",
+     "method": "unit_price_math",
+     "field": "unit_price_text",
+     "fail_message": "The unit price does not match MRP divided by quantity."
+    }
+   ],
+   "cross_checks": [
+    "The 'retail price equals unit price' exception found in a law-firm copy and a reviewer's note is NOT applied: it was not in the official text read. Remove this line only after a lawyer or the Department confirms it.",
+    "Alcohol follows State Excise laws."
+   ],
+   "verification_status": "amendment_gazette_read_not_in_2011_gazette",
+   "loose_garment": "skip",
+   "on_fail": "unclear",
+   "legal_status": "The unit sale price is printed very small, so a photo often misses it. It is shown as 'please check', not as a failure. Look for 'U.S.P.' or 'Unit price' near the MRP, and confirm that Rule 6(11) applies to this pack."
+  },
+  {
+   "id": "LM-11",
+   "name": "'GM' marking for genetically modified food",
+   "rule_ref": "Rule 6(7)",
+   "severity": "conditional",
+   "applies_when": [
+    "is_gm_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-11a",
+     "desc": "'GM' appears on the pack",
+     "method": "is_true",
+     "field": "gm_marking_present",
+     "fail_message": "This product contains GM food but the 'GM' marking is missing.",
+     "fix_tip": "Print the letters 'GM' at the top of the front (principal display) panel."
+    },
+    {
+     "id": "LM-11b",
+     "desc": "'GM' is at the top of the principal display panel",
+     "method": "is_true",
+     "field": "gm_marking_top_of_panel",
+     "fail_message": "The 'GM' marking is not at the top of the principal display panel.",
+     "fix_tip": "Move the 'GM' letters to the top of the front panel."
+    }
+   ],
+   "verification_status": "consolidated_copy_not_in_2011_gazette",
+   "loose_garment": "skip",
+   "limitations": [
+    "The 'GM' marking position is taken from your answer. The tool cannot see it."
+   ]
+  },
+  {
+   "id": "LM-12",
+   "name": "Green / red-brown dot for soaps and cosmetics",
+   "rule_ref": "Rule 6(4A)(d) (before 21 Sep 2026: Rule 6(8), now omitted)",
+   "severity": "conditional",
+   "applies_when": [
+    "is_cosmetic_or_toiletry"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-12a",
+     "desc": "A green dot (vegetarian) or red/brown dot (non-vegetarian origin) is shown",
+     "method": "in_list",
+     "field": "veg_dot_color",
+     "allowed": [
+      "green",
+      "red",
+      "brown"
+     ],
+     "fail_message": "No green or red/brown dot was found. It is unclear whether the dot is still compulsory.",
+     "fix_tip": "Add a green dot (vegetarian origin) or a red/brown dot (non-vegetarian origin) at the top of the front panel."
+    }
+   ],
+   "verification_status": "gazette_text_read_legal_effect_disputed",
+   "loose_garment": "skip",
+   "on_fail": "unclear",
+   "legal_status": "Legal status open: reports on G.S.R. 826(E) disagree on whether the dot is still compulsory. Rule 6(4A) opens with 'may declare ... in addition to' the mandatory declarations, which points to optional. A lawyer or the Department should confirm. This tool therefore never FAILS a missing dot.",
+   "unreadable_message": "A dot cannot be seen in a text reading. It is also unclear whether the dot is still compulsory (see the legal status note), so this is a review item, not a failure."
+  },
+  {
+   "id": "LM-13",
+   "name": "Language of declarations",
+   "rule_ref": "Rule 9(4)",
+   "severity": "mandatory",
+   "applies_when": [],
+   "exempt_flags": [],
+   "photo_checkable": "partial",
+   "sub_checks": [
+    {
+     "id": "LM-13a",
+     "desc": "Declarations are in Hindi (Devanagari) or English (other languages may be added)",
+     "method": "list_contains_any",
+     "field": "languages_used",
+     "allowed": [
+      "English",
+      "Hindi"
+     ],
+     "fail_message": "The required declarations seem to be only in another language. They must be in Hindi (Devanagari) or English.",
+     "fix_tip": "Print the mandatory declarations in English or Hindi; regional languages can be added alongside.",
+     "skip_if_missing": true,
+     "skip_note": "Whether the declarations are in Hindi or English (Rule 9(4)). The reader did not report which languages are printed."
+    }
+   ],
+   "verification_status": "gazette_2011_base_text",
+   "loose_garment": "skip",
+   "limitations": [
+    "Whether the mandatory declarations themselves are in English or Hindi. The tool only sees which languages appear on the label."
+   ]
+  },
+  {
+   "id": "LM-14",
+   "name": "Multi-pack: number and quantity of each pack",
+   "rule_ref": "Rule 6(1)(c); Rule 12(3)-(4)",
+   "severity": "conditional",
+   "applies_when": [
+    "is_multipack"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "LM-14a",
+     "desc": "Shows number of packs and quantity of each with a unit (e.g. 10 x 10 g), consistent with the total",
+     "method": "multipack_check",
+     "field": "multipack_text",
+     "fail_message": "This is a multi-pack, but the number of packs and the quantity of each (with a unit) are not shown.",
+     "fix_tip": "Add e.g. '10 x 10 g' next to the total net quantity."
+    }
+   ],
+   "verification_status": "consolidated_copy",
+   "loose_garment": "skip"
+  },
+  {
+   "id": "LM-15",
+   "name": "Stickers must not cover the original MRP",
+   "rule_ref": "Rule 6(3)",
+   "severity": "mandatory",
+   "applies_when": [],
+   "exempt_flags": [],
+   "photo_checkable": "partial",
+   "sub_checks": [
+    {
+     "id": "LM-15a",
+     "desc": "No sticker appears to cover a printed mandatory declaration",
+     "method": "sticker",
+     "field": "mrp_sticker_over_original",
+     "fail_message": "A sticker seems to cover the original MRP. A sticker is only allowed to show a LOWER MRP, and it must not hide the manufacturer's printed MRP.",
+     "fix_tip": "Keep the original MRP visible. Only a lower revised MRP (incl. all taxes) may be added by sticker."
+    }
+   ],
+   "verification_status": "gazette_2011_base_text",
+   "loose_garment": "skip",
+   "notes": [
+    "A suspected sticker over the MRP only gives REVIEW, never FAIL: the tool cannot judge images reliably. Rule 6(3): a sticker may show only a lower revised MRP and must not cover the original (verified in the 2011 Gazette)."
+   ],
+   "limitations": []
+  },
+  {
+   "id": "LM-16",
+   "name": "Legibility, contrast and letter height",
+   "rule_ref": "Rules 7, 8(1), 9(1)",
+   "severity": "advisory",
+   "applies_when": [],
+   "exempt_flags": [],
+   "photo_checkable": "no",
+   "notes": [
+    "Declarations must be legible and prominent, and MRP and net quantity numerals must contrast with the background (Rule 9(1)).",
+    "Declarations belong on the principal display panel, and the area around the quantity declaration must be free of other printing (Rule 8(1))."
+   ],
+   "verification_status": "gazette_2011_base_text",
+   "loose_garment": "skip",
+   "limitations": [
+    "Legibility, contrast, letter height and spacing around the quantity (Rules 7-9), and placement of declarations on the principal display panel (Rule 8)."
+   ]
+  },
+  {
+   "id": "FS-02",
+   "name": "List of ingredients (food)",
+   "rule_ref": "FSS Labelling & Display Regs 2020, Reg 5",
+   "severity": "mandatory",
+   "applies_when": [
+    "is_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "FS-02a",
+     "desc": "An ingredients list is printed",
+     "method": "not_null",
+     "field": "ingredients_text",
+     "fail_message": "No list of ingredients found on this food pack.",
+     "fix_tip": "Add 'Ingredients:' followed by every ingredient, heaviest first."
+    }
+   ],
+   "verification_status": "fssai_secondary_sources_only",
+   "loose_garment": "skip",
+   "on_fail": "unclear",
+   "legal_status": "Required for most packaged food under the FSSAI labelling regulations. A few foods and very small packs are exempt, and this tool has not yet checked the exact exemptions. Please confirm."
+  },
+  {
+   "id": "FS-03",
+   "name": "Nutrition information (food)",
+   "rule_ref": "FSS Labelling & Display Regs 2020, Reg 5",
+   "severity": "mandatory",
+   "applies_when": [
+    "is_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "FS-03a",
+     "desc": "A nutrition information table is printed",
+     "method": "is_true",
+     "field": "nutrition_info_present",
+     "fail_message": "No nutrition information found on this food pack.",
+     "fix_tip": "Add a nutrition information table (energy, protein, carbohydrate, sugar, fat, salt) per 100 g or 100 ml."
+    }
+   ],
+   "verification_status": "fssai_secondary_sources_only",
+   "loose_garment": "skip",
+   "on_fail": "unclear",
+   "legal_status": "Required for most packaged food under the FSSAI labelling regulations. A few foods and very small packs are exempt, and this tool has not yet checked the exact exemptions. Please confirm."
+  },
+  {
+   "id": "FS-04",
+   "name": "Vegetarian / non-vegetarian symbol (food)",
+   "rule_ref": "FSS Labelling & Display Regs 2020, Reg 5",
+   "severity": "mandatory",
+   "applies_when": [
+    "is_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "FS-04a",
+     "desc": "The green (veg) or brown (non-veg) FSSAI symbol is shown",
+     "method": "in_list",
+     "field": "food_veg_logo",
+     "allowed": [
+      "veg",
+      "non_veg"
+     ],
+     "fail_message": "No vegetarian / non-vegetarian symbol found on this food pack.",
+     "fix_tip": "Print the green veg symbol or the brown non-veg symbol on the front of the pack."
+    }
+   ],
+   "verification_status": "fssai_secondary_sources_only",
+   "loose_garment": "skip",
+   "notes": [
+    "FSSAI's own FAQ says this symbol cannot be exempted, even on small packs."
+   ]
+  },
+  {
+   "id": "FS-05",
+   "name": "FSSAI logo and licence number (food)",
+   "rule_ref": "FSS Labelling & Display Regs 2020, Reg 5",
+   "severity": "mandatory",
+   "applies_when": [
+    "is_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "FS-05a",
+     "desc": "A 14-digit FSSAI licence or registration number is printed",
+     "method": "regex_any",
+     "fields": [
+      "fssai_licence_number"
+     ],
+     "pattern": "\\d{14}",
+     "fail_message": "No 14-digit FSSAI licence number found.",
+     "fix_tip": "Print the FSSAI licence number (14 digits) next to the FSSAI logo."
+    },
+    {
+     "id": "FS-05b",
+     "desc": "The FSSAI logo is shown",
+     "method": "is_true",
+     "field": "fssai_logo_present",
+     "fail_message": "The FSSAI logo was not found.",
+     "fix_tip": "Print the FSSAI logo together with the licence number.",
+     "on_fail": "unclear",
+     "review_message": "We could not see the FSSAI logo. The licence number is the main requirement; please check that the FSSAI logo is printed beside it."
+    }
+   ],
+   "verification_status": "fssai_secondary_sources_only",
+   "loose_garment": "skip"
+  },
+  {
+   "id": "FS-06",
+   "name": "Maker, packer or importer name and address (food)",
+   "rule_ref": "FSS Labelling & Display Regs 2020, Reg 5",
+   "severity": "mandatory",
+   "applies_when": [
+    "is_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "FS-06a",
+     "desc": "A manufacturer, packer or importer name is present",
+     "method": "any_not_null",
+     "fields": [
+      "manufacturer_name",
+      "packer_name_address",
+      "importer_name_address"
+     ],
+     "fail_message": "No manufacturer, packer or importer name found.",
+     "fix_tip": "Print the company name, e.g. 'Manufactured by: ABC Foods Pvt Ltd'."
+    },
+    {
+     "id": "FS-06b",
+     "desc": "A postal address is present",
+     "method": "any_not_null",
+     "fields": [
+      "manufacturer_address",
+      "packer_name_address",
+      "importer_name_address"
+     ],
+     "fail_message": "No address found for the manufacturer, packer or importer.",
+     "fix_tip": "Add the full postal address: street, city, State and PIN code.",
+     "relaxed_by": "small_pack_5cc"
+    },
+    {
+     "id": "FS-06c",
+     "desc": "Address includes a 6-digit PIN code (Rule 10: city and State, or PIN code)",
+     "method": "regex_any",
+     "fields": [
+      "manufacturer_address",
+      "packer_name_address",
+      "importer_name_address"
+     ],
+     "pattern": "\\b[1-9][0-9]{2}\\s?[0-9]{3}\\b",
+     "fail_message": "The address looks incomplete: no PIN code found.",
+     "fix_tip": "A complete address needs the street, city, State and PIN code.",
+     "relaxed_by": "small_pack_5cc"
+    },
+    {
+     "id": "FS-06d",
+     "desc": "Address has a street / locality part, not only a name and PIN code (Rule 10: complete address)",
+     "method": "regex_any",
+     "fields": [
+      "manufacturer_address",
+      "packer_name_address",
+      "importer_name_address"
+     ],
+     "pattern": "(?i)(?:\\b\\d+[A-Za-z/\\-]*\\s*,?\\s+[A-Za-z]|\\b(?:road|rd|street|st|lane|nagar|plot|sector|block|floor|building|bldg|industrial|estate|area|phase|marg|colony|highway|main|cross|layout|village|vill|park|complex|zone)\\b)",
+     "relaxed_by": "small_pack_5cc",
+     "fail_message": "The address has a PIN code but no street or locality, so it may not be a complete address.",
+     "fix_tip": "Give the street name and number (or the factory address), then city, State and PIN code."
+    },
+    {
+     "id": "FS-06e",
+     "desc": "Imported product shows an importer name and address",
+     "method": "not_null",
+     "field": "importer_name_address",
+     "applies_when": [
+      "is_imported"
+     ],
+     "fail_message": "This imported product does not show an importer name and address.",
+     "fix_tip": "Add 'Imported by: <name and full address in India>'."
+    }
+   ],
+   "verification_status": "fssai_secondary_sources_only",
+   "loose_garment": "skip"
+  },
+  {
+   "id": "FS-07",
+   "name": "Date of manufacture or packing (food)",
+   "rule_ref": "FSS Labelling & Display Regs 2020, Reg 5",
+   "severity": "mandatory",
+   "applies_when": [
+    "is_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "FS-07a",
+     "desc": "A manufacture or packing date is printed",
+     "method": "not_null",
+     "field": "mfg_text",
+     "fail_message": "No manufacture or packing date found on this food pack.",
+     "fix_tip": "Print the date of manufacture or packing, e.g. 'Mfg: 03/2026'."
+    }
+   ],
+   "verification_status": "fssai_secondary_sources_only",
+   "loose_garment": "skip",
+   "on_fail": "unclear",
+   "legal_status": "Required for most packaged food under the FSSAI labelling regulations. A few foods and very small packs are exempt, and this tool has not yet checked the exact exemptions. Please confirm."
+  },
+  {
+   "id": "FS-08",
+   "name": "Best before / use by date (food)",
+   "rule_ref": "FSS Labelling & Display Regs 2020, Reg 5",
+   "severity": "mandatory",
+   "applies_when": [
+    "is_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "FS-08a",
+     "desc": "A best-before or use-by date is printed",
+     "method": "not_null",
+     "field": "best_before_text",
+     "fail_message": "No 'Best before' or 'Use by' date found on this food pack.",
+     "fix_tip": "Print 'Best before' or 'Use by' with the date."
+    }
+   ],
+   "verification_status": "fssai_secondary_sources_only",
+   "loose_garment": "skip",
+   "on_fail": "unclear",
+   "legal_status": "Required for most packaged food under the FSSAI labelling regulations. A few foods and very small packs are exempt, and this tool has not yet checked the exact exemptions. Please confirm."
+  },
+  {
+   "id": "FS-09",
+   "name": "Batch or lot number (food)",
+   "rule_ref": "FSS Labelling & Display Regs 2020, Reg 5",
+   "severity": "mandatory",
+   "applies_when": [
+    "is_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "yes",
+   "sub_checks": [
+    {
+     "id": "FS-09a",
+     "desc": "A batch, lot or code number is printed",
+     "method": "not_null",
+     "field": "batch_number_text",
+     "fail_message": "No batch or lot number found on this food pack.",
+     "fix_tip": "Print the batch or lot number so the pack can be traced."
+    }
+   ],
+   "verification_status": "fssai_secondary_sources_only",
+   "loose_garment": "skip",
+   "on_fail": "unclear",
+   "legal_status": "Required for most packaged food under the FSSAI labelling regulations. A few foods and very small packs are exempt, and this tool has not yet checked the exact exemptions. Please confirm."
+  },
+  {
+   "id": "FS-10",
+   "name": "Allergens, additives and instructions (food)",
+   "rule_ref": "FSS Labelling & Display Regs 2020",
+   "severity": "advisory",
+   "applies_when": [
+    "is_food"
+   ],
+   "exempt_flags": [],
+   "photo_checkable": "no",
+   "notes": [
+    "Allergen, food-additive and 'how to use' declarations depend on what the food contains. This tool cannot tell if they are needed, so it never fails a pack for them. Check them yourself."
+   ],
+   "verification_status": "fssai_secondary_sources_only",
+   "loose_garment": "skip"
+  }
+ ],
+ "lookup_tables": {
+  "min_char_height_mm": {
+   "source": "Rule 7(2), Table I",
+   "unit_area": "square centimetres (principal display panel)",
+   "rows": [
+    {
+     "area_cm2_max": 50,
+     "min_height_mm": 1.0,
+     "min_height_mm_if_blown_formed_moulded": 2.0
+    },
+    {
+     "area_cm2_over": 50,
+     "area_cm2_max": 100,
+     "min_height_mm": 1.5,
+     "min_height_mm_if_blown_formed_moulded": 3.0
+    },
+    {
+     "area_cm2_over": 100,
+     "area_cm2_max": 500,
+     "min_height_mm": 2.5,
+     "min_height_mm_if_blown_formed_moulded": 4.0
+    },
+    {
+     "area_cm2_over": 500,
+     "area_cm2_max": 2500,
+     "min_height_mm": 4.0,
+     "min_height_mm_if_blown_formed_moulded": 6.0
+    },
+    {
+     "area_cm2_over": 2500,
+     "min_height_mm": 6.0,
+     "min_height_mm_if_blown_formed_moulded": 6.0
+    }
+   ]
+  }
+ },
+ "out_of_scope": [
+  "Whether the real net contents match the declared quantity (needs weighing; First Schedule permitted errors).",
+  "Whether the manufacturer/packer/importer is registered (Rule 27).",
+  "BIS, AGMARK and other product-specific marks.",
+  "Wholesale packages (Chapter III) and export packages (Chapter IV).",
+  "State Excise price rules for alcohol.",
+  "FSSAI items not checked: logo and letter sizes, exact nutrition values, whether additives/allergens are declared correctly, whether the licence number is valid."
+ ]
+}

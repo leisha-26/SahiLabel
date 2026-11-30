@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SahiLabel voice test</title>
+<style>body{font:16px system-ui,sans-serif;margin:1rem;max-width:48rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:.35rem;text-align:left;vertical-align:top}
+button{font:inherit;padding:.3rem .8rem}.ok{color:#17803D;font-weight:700}.no{color:#B3261E;font-weight:700}pre{white-space:pre-wrap;font-size:.8rem;background:#f3f3f3;padding:.5rem}#status{background:#FFF0C9;padding:.5rem;border-radius:8px}</style></head>
+<body>
+<h1>Voice test</h1>
+<p>Open this page in the browser where the voice did not work. <b>Wait about 6 seconds</b>, press <b>Speak</b> on the English row first, then Kannada and Punjabi, and send me a screenshot of the whole page.</p>
+<p id="status">Starting...</p>
+<p id="who"></p>
+<p>Voices this browser offers: <b id="count">0</b> <button id="reload" type="button">Reload voice list</button></p>
+<pre id="timeline"></pre>
+<table><thead><tr><th>Language</th><th>Voice found in the list</th><th></th><th>What happened</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Every voice on this device</h2><pre id="all">(waiting)</pre>
+<script>
+"use strict";
+const LANGS = [["en", "English", "English", "en-IN"], ["hi", "Hindi", "हिन्दी", "hi-IN"], ["bn", "Bengali", "বাংলা", "bn-IN"], ["gu", "Gujarati", "ગુજરાતી", "gu-IN"], ["kn", "Kannada", "ಕನ್ನಡ", "kn-IN"], ["ml", "Malayalam", "മലയാളം", "ml-IN"], ["mr", "Marathi", "मराठी", "mr-IN"], ["pa", "Punjabi", "ਪੰਜਾਬੀ", "pa-IN"], ["ta", "Tamil", "தமிழ்", "ta-IN"], ["te", "Telugu", "తెలుగు", "te-IN"], ["ur", "Urdu", "اردو", "ur-IN"], ["or", "Odia", "ଓଡ଼ିଆ", "or-IN"], ["as", "Assamese", "অসমীয়া", "as-IN"], ["ne", "Nepali", "नेपाली", "ne-NP"], ["sa", "Sanskrit", "संस्कृतम्", "sa-IN"], ["sd", "Sindhi", "سنڌي", "sd-IN"], ["ks", "Kashmiri", "کٲشُر", "ks-IN"], ["kok", "Konkani", "कोंकणी", "kok-IN"], ["mai", "Maithili", "मैथिली", "mai-IN"], ["mni", "Manipuri (Meitei)", "মৈতৈলোন্", "mni-IN"], ["sat", "Santali", "ᱥᱟᱱᱛᱟᱲᱤ", "sat-IN"], ["brx", "Bodo", "बड़ो", "brx-IN"], ["doi", "Dogri", "डोगरी", "doi-IN"]];
+const $ = (id) => document.getElementById(id);
+const status = (t) => { $("status").textContent = t; };
+window.addEventListener("error", (e) => status("PAGE ERROR: " + e.message));
+window.addEventListener("unhandledrejection", (e) => status("PAGE ERROR: " + (e.reason && e.reason.message || e.reason)));
+const hasTTS = "speechSynthesis" in window;
+$("who").textContent = navigator.userAgent + "  |  speechSynthesis in this browser: " + (hasTTS ? "yes" : "NO") + "  |  online: " + navigator.onLine;
+const list = () => (hasTTS ? speechSynthesis.getVoices() : []);
+function pick(voices, bcp) {
+  const want = bcp.toLowerCase(), base = want.split("-")[0];
+  return voices.find((x) => x.lang.toLowerCase().replace("_", "-") === want) || voices.find((x) => x.lang.toLowerCase().startsWith(base));
+}
+function build() {
+  const voices = list(); $("count").textContent = voices.length;
+  $("all").textContent = voices.map((v) => v.lang + "   " + v.name + (v.localService ? "   (on device)" : "   (online)")).sort().join("\n") || "(none yet)";
+  $("rows").textContent = "";
+  LANGS.forEach(([code, name, native, bcp]) => {
+    const v = pick(voices, bcp), tr = document.createElement("tr"), res = document.createElement("td"), b = document.createElement("button");
+    b.textContent = "Speak"; b.type = "button";
+    b.addEventListener("click", () => {
+      if (!hasTTS) { res.textContent = "this browser has no speech synthesis"; res.className = "no"; return; }
+      speechSynthesis.cancel(); res.textContent = "trying..."; res.className = "";
+      const cur = pick(list(), bcp), u = new SpeechSynthesisUtterance(code === "en" ? "This is a test of the English voice." : native + ". " + name);
+      if (cur) u.voice = cur; u.lang = cur ? cur.lang : bcp;
+      let started = false;
+      u.onstart = () => { started = true; res.textContent = "spoke" + (cur ? " with " + cur.name : " (no voice listed, the browser chose)"); res.className = "ok"; };
+      u.onerror = (e) => { if (!started) { res.textContent = "error: " + (e.error || "unknown"); res.className = "no"; } };
+      setTimeout(() => { if (!started && !res.textContent.startsWith("error")) { res.textContent = "no sound started within 4 seconds"; res.className = "no"; speechSynthesis.cancel(); } }, 4000);
+      speechSynthesis.speak(u);
+    });
+    [native + " (" + name + ")", v ? v.name + "  [" + v.lang + "]" : "none in the list"].forEach((t) => { const td = document.createElement("td"); td.textContent = t; tr.append(td); });
+    const bt = document.createElement("td"); bt.append(b); tr.append(bt, res); $("rows").append(tr);
+  });
+}
+build();
+$("reload").addEventListener("click", () => { build(); status("Voice list reloaded: " + list().length + " voices."); });
+if (hasTTS) {
+  speechSynthesis.addEventListener("voiceschanged", () => { build(); status("Voice list updated: " + list().length + " voices."); });
+  const t0 = Date.now(), seen = [];
+  [0, 1000, 3000, 6000].forEach((ms) => setTimeout(() => {
+    seen.push("after " + (ms / 1000) + " s: " + list().length + " voices"); $("timeline").textContent = seen.join("\n");
+    if (ms === 6000) { build(); status(list().length ? "Ready. Press Speak." : "No voices at all after 6 seconds: this browser has no speech voices loaded."); }
+  }, ms));
+} else { status("This browser has no speech synthesis at all."); }
+</script></body></html>
