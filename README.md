@@ -21,7 +21,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 |---|---|
 | `backend/` | Lambda code: `lambda_function.py` (routes), `checker.py` (rule engine), `ocr_extract.py` (browser-OCR fallback parser), `rules.json` (the rules, v0.4.0), `translator.py`, `speech.py`, `languages.json` |
 | `frontend/` | Installable web app: `index.html`, `app.js`, `styles.css`, `i18n.json`, `languages.json`, `config.js`, `manifest.webmanifest`, `sw.js`, `voices.html`, `icons/` |
-| `docs/` | `ARCHITECTURE.md`, `DEPLOY.md` (original deploy guide) |
+| `docs/` | `ARCHITECTURE.md`,  |
 
 ## Deploy (short)
 1. Zip the contents of `backend/` (so `lambda_function.py` is at the top level) and upload to a Python Lambda. Set env vars `MODEL_ID` (Bedrock model / inference profile), optionally `MODEL_ID_FINE`, and `ALLOWED_ORIGIN` (your app URL).
