@@ -14,7 +14,7 @@ No photo is stored; only the verdict (no label text) is kept for 30 days.
 
 ## Architecture
 Amplify Hosting (installable web app) → API Gateway (HTTP API) → Lambda → Amazon Bedrock (vision models) → rule engine → Amazon Translate / Bedrock (23 languages) → Amazon Polly (voice) → DynamoDB (verdict only, 30-day TTL).
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Repo layout
 | Path | What it is |
